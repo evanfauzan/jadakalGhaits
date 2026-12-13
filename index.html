@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="malam">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جَادَكَ الْغَيْثُ — Muwashshah Andalusia</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#07201f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <svg viewBox="-100 -100 200 200" class="sp-star"><g id="spStar"></g></svg>
+  <div class="sp-ar">جَادَكَ الْغَيْثُ</div>
+  <div class="sp-sub">Muwashshah Andalusia</div>
+  <div class="sp-line"><i></i></div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="spot" id="spot" aria-hidden="true"></div>
+<div class="bg-pattern" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+<header class="top" id="topBar">
+  <button class="icon" id="menuBtn" aria-label="Daftar bait" title="Daftar Isi (M)">☰</button>
+  <div class="brand">
+    <span class="ar-title">جَادَكَ الْغَيْثُ</span>
+    <span id="chap" aria-live="polite"></span>
+  </div>
+  <div class="top-actions">
+    <button class="icon" id="searchBtn" aria-label="Cari" title="Cari (/)">⌕</button>
+    <button class="icon" id="themeBtn" aria-label="Ganti tema" title="Tema (T)">☾</button>
+    <button class="icon" id="setBtn" aria-label="Pengaturan" title="Pengaturan">⚙</button>
+  </div>
+</header>
+
+<aside class="toc" id="toc" aria-label="Daftar isi">
+  <div class="toc-head">
+    <b>فهرس</b>
+    <span>Daftar Bait</span>
+    <button class="icon sm" id="tocClose" aria-label="Tutup daftar isi">✕</button>
+  </div>
+  <div class="toc-stats" id="tocStats"></div>
+  <div id="tocList"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main>
+  <section class="hero">
+    <div class="rosette" aria-hidden="true"><svg viewBox="-100 -100 200 200"><g id="star"></g></svg></div>
+    <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+    <h1 class="ar-h">جَادَكَ الْغَيْثُ</h1>
+    <p class="sub">Muwashshah Lisanuddin Ibnu al-Khatib · Andalusia</p>
+    <p class="meta">٥٢ بيتًا · <span id="countInfo">52 bait · 11 bagian</span></p>
+
+    <div class="modes scroller" id="modeBar" role="tablist" aria-label="Mode baca"></div>
+    <div class="filters scroller" id="filterBar" role="toolbar" aria-label="Filter bait">
+      <button class="fbtn active" data-f="all">Semua <span class="badge" id="cntAll">52</span></button>
+      <button class="fbtn" data-f="fav">Favorit ♥ <span class="badge" id="cntFav">0</span></button>
+      <button class="fbtn" data-f="note">Catatan ✎ <span class="badge" id="cntNote">0</span></button>
+      <button class="fbtn" data-f="mastered">Hafal ✓ <span class="badge" id="cntMast">0</span></button>
+      <button class="fbtn" id="rhymeBtn" data-f="rhyme" title="Sorot pola rima (Qafiyah)">Pola Rima ۞</button>
+    </div>
+
+    <button class="cta" id="startBtn"><span>ابدأ القراءة</span> Mulai Membaca</button>
+    <p class="hint">Ketuk kata Arab untuk kamus &amp; konkordansi · Geser kiri/kanan pada Mode Fokus · <kbd>/</kbd> cari</p>
+  </section>
+
+  <div id="content" aria-live="polite"></div>
+
+  <footer class="foot">
+    <div class="orn" aria-hidden="true">❖</div>
+    تَمَّتْ · Selesai<br>
+    <small>100% Offline · Muwashshah Jādaka al-Ghaithu</small>
+  </footer>
+</main>
+
+<!-- Floating Mobile-First Control Dock -->
+<nav class="dock" id="dock" aria-label="Kontrol cepat">
+  <button id="dPrev" aria-label="Bait sebelumnya" title="Bait sebelumnya (k)">‹</button>
+  <button id="dPlay" class="play" aria-label="Bacakan otomatis" title="Bacakan otomatis (Spasi)">
+    <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/></svg>
+    <span id="dPlayIco">▶</span>
+  </button>
+  <button id="dNext" aria-label="Bait berikutnya" title="Bait berikutnya (j)">›</button>
+  <span class="dpos" id="dPos">1 / 52</span>
+  <input type="range" id="spd" min="1" max="10" value="5" title="Kecepatan baca" aria-label="Kecepatan baca">
+  <button id="dVoice" aria-label="Suara Arab" title="Suara Arab (TTS)">🔈</button>
+  <button id="dTop" aria-label="Kembali ke atas" title="Ke atas">⇡</button>
+</nav>
+
+<!-- Focus / Swipeable Fullscreen Reader -->
+<div class="focus" id="focus" hidden role="dialog" aria-modal="true" aria-label="Mode Fokus">
+  <div class="focus-top">
+    <span class="lbl" id="fLabel">Bait 1</span>
+    <div class="focus-top-actions">
+      <button class="icon sm" id="fMaster" title="Tandai hafal">✓</button>
+      <button class="icon sm" id="fClose" aria-label="Tutup mode fokus">✕</button>
+    </div>
+  </div>
+  <div class="focus-stage" id="focusStage">
+    <div class="focus-card" id="focusCard"></div>
+  </div>
+  <div class="focus-nav">
+    <button id="fPrev">‹ Sebelumnya</button>
+    <span id="fPos">1 / 52</span>
+    <button id="fNext">Berikutnya ›</button>
+  </div>
+</div>
+
+<!-- Word Inspector Sheet / Dialog -->
+<dialog id="wordDlg" closedby="any" aria-labelledby="wDlgTitle">
+  <div class="dlg-handle" aria-hidden="true"></div>
+  <div class="wd-head">
+    <div>
+      <h2 id="wDlgTitle" class="ar"></h2>
+      <p id="wDlgMeaning" class="wd-mean"></p>
+    </div>
+    <button class="icon sm" id="wDlgClose" aria-label="Tutup">✕</button>
+  </div>
+  <div class="wd-meta" id="wDlgMeta"></div>
+  <div class="wd-conc">
+    <span class="lbl">Kemunculan di bait lain (Konkordansi)</span>
+    <ul id="wDlgList"></ul>
+  </div>
+</dialog>
+
+<!-- Note Editor Dialog -->
+<dialog id="noteDlg" closedby="any" aria-labelledby="nDlgTitle">
+  <div class="dlg-handle" aria-hidden="true"></div>
+  <form method="dialog" id="noteForm">
+    <h2 id="nDlgTitle">Catatan Bait <span id="nDlgNum"></span></h2>
+    <textarea id="nDlgText" rows="4" placeholder="Tulis renungan, faidah balaghah, atau catatan hafalan…"></textarea>
+    <div class="row">
+      <button type="button" id="nDlgDel" class="danger">Hapus</button>
+      <button type="button" id="nDlgCancel">Batal</button>
+      <button type="submit" class="primary">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Settings Dialog -->
+<dialog id="setDlg" closedby="any" aria-labelledby="sDlgTitle">
+  <div class="dlg-handle" aria-hidden="true"></div>
+  <form method="dialog">
+    <h2 id="sDlgTitle">Pengaturan <span class="ar">الإعدادات</span></h2>
+    <label>Font Arab
+      <select id="fontSel">
+        <option value="Amiri">Amiri (Klasik Naskh)</option>
+        <option value="Scheherazade New">Scheherazade New</option>
+        <option value="Noto Naskh Arabic">Noto Naskh Arabic</option>
+        <option value="Aref Ruqaa">Aref Ruqa'ah</option>
+        <option value="Reem Kufi">Reem Kufi</option>
+      </select>
+    </label>
+    <label>Ukuran Arab <output id="szOut"></output>
+      <input type="range" id="szRange" min="22" max="72" step="1">
+    </label>
+    <label>Jarak baris <output id="lhOut"></output>
+      <input type="range" id="lhRange" min="1.6" max="3" step="0.1">
+    </label>
+    <label class="chk"><input type="checkbox" id="tashkil"> Tampilkan harakat (tasykil)</label>
+    <label class="chk"><input type="checkbox" id="tip"> Inspektor kata saat ketuk kata Arab</label>
+    <label class="chk"><input type="checkbox" id="rtlWords"> Susun perkata dari kanan (RTL)</label>
+    <div class="row">
+      <button id="resetBtn" type="button">Atur ulang</button>
+      <button value="close" class="primary">Selesai</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Search Dialog -->
+<dialog id="searchDlg" closedby="any" aria-label="Pencarian syair">
+  <div class="dlg-handle" aria-hidden="true"></div>
+  <form method="dialog" class="sform">
+    <input id="q" type="search" placeholder="Cari Arab / Indonesia / nomor bait…" autocomplete="off">
+    <ul id="results"></ul>
+    <button value="close" class="primary">Tutup</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+<script>
+if ((location.hostname === '127.0.0.1' || location.hostname === 'localhost') && navigator.serviceWorker) {
+  navigator.serviceWorker.getRegistrations().then(async rs => {
+    if (rs.length) {
+      await Promise.all(rs.map(r => r.unregister()));
+      if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+      if (!sessionStorage.getItem('sw-cleared')) { sessionStorage.setItem('sw-cleared', '1'); location.reload(); }
+    }
+  });
+}
+</script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
